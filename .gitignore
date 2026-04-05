@@ -1,0 +1,31 @@
+# API Keys — NEVER commit these
+js/config.js
+
+# ML model files — large binary files
+js/ml/confidence_model.onnx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Node (if ever used locally)
+node_modules/
+package-lock.json
+
+# Python cache (from training script)
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Generated chart images from Colab
+*.png
+!screenshots/
+
+# Zip files
+*.zip

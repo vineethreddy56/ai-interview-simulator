@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report — NexusInterview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/report.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="bg-grid"></div>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-mark">N</span>
+    <span class="logo-text">NEXUS<span>INTERVIEW</span></span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="window.print()">🖨 Save PDF</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">← New Session</button>
+  </div>
+</nav>
+
+<div class="report-page">
+
+  <!-- Header -->
+  <div class="rp-header">
+    <div class="rp-eyebrow">Session Complete · AI Analysis</div>
+    <div class="rp-title">Your <span>Report</span></div>
+    <div class="rp-sub" id="rpSub">Analyzing your responses…</div>
+  </div>
+
+  <!-- Score Arc -->
+  <div class="score-section">
+    <div class="score-arc-wrap">
+      <svg width="220" height="220" viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#00e5ff"/>
+            <stop offset="100%" style="stop-color:#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <circle class="arc-bg" cx="110" cy="110" r="94"/>
+        <circle class="arc-fill" cx="110" cy="110" r="94"
+          stroke-dasharray="591" stroke-dashoffset="591" id="arcFill"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-num" id="scoreNum">–</div>
+        <div class="score-denom">/10</div>
+      </div>
+    </div>
+    <div class="score-verdict" id="scoreVerdict">Analyzing…</div>
+    <div class="score-desc" id="scoreDesc">Please wait while AI evaluates your performance.</div>
+  </div>
+
+  <!-- Dimension Bars -->
+  <div class="dims-grid" id="dimsGrid">
+    <div style="color:var(--tx2)"><span class="spin"></span> Loading dimensions…</div>
+  </div>
+
+  <!-- Emotion Timeline -->
+  <div class="sec-title">😮 Emotion Timeline</div>
+  <div class="emotion-timeline" id="emotionTimeline">
+    <div style="color:var(--tx2);font-size:.9em">No emotion data available</div>
+  </div>
+
+  <!-- Voice Analysis -->
+  <div class="sec-title">🎙 Voice Analysis</div>
+  <div class="voice-analysis" id="voiceAnalysis">
+    <div class="va-card"><div class="va-val" id="vaWPM">–</div><div class="va-lbl">Avg WPM</div></div>
+    <div class="va-card"><div class="va-val" id="vaConf">–</div><div class="va-lbl">Confidence</div></div>
+    <div class="va-card"><div class="va-val" id="vaFillers">–</div><div class="va-lbl">Filler Words</div></div>
+    <div class="va-card"><div class="va-val" id="vaEye">–</div><div class="va-lbl">Eye Contact</div></div>
+  </div>
+
+  <!-- Eye Contact -->
+  <div class="eye-card" id="eyeCard">
+    <div class="eye-summary">
+      <div class="eye-pct" id="eyePct">–%</div>
+      <div class="eye-txt" id="eyeTxt">Eye contact data unavailable — camera was off or emotion detection disabled.</div>
+    </div>
+  </div>
+
+  <!-- Focus Areas -->
+  <div class="sec-title">🎯 Focus Areas</div>
+  <div class="focus-grid" id="focusGrid">
+    <div style="text-align:center;color:var(--tx2)"><span class="spin"></span> Generating focus areas…</div>
+  </div>
+
+  <!-- Q-by-Q Review -->
+  <div class="sec-title">📋 Question Review</div>
+  <div class="review-list" id="reviewList">
+    <div style="text-align:center;color:var(--tx2)"><span class="spin"></span> Loading reviews…</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-outline" onclick="window.print()">🖨 Save as PDF</button>
+    <button class="btn-outline" onclick="window.location.href='dashboard.html'">📊 Dashboard</button>
+    <button class="btn-primary" onclick="window.location.href='../index.html'">🔄 New Interview</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

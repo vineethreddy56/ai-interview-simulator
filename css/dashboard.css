@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════
+   DASHBOARD + HISTORY PAGE STYLES
+═══════════════════════════════════════ */
+
+.dash-page {
+  padding: 90px 32px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative; z-index: 2;
+}
+
+.dash-header {
+  margin-bottom: 40px;
+}
+.dash-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .7em; letter-spacing: 4px;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.dash-title {
+  font-family: var(--font-display);
+  font-size: clamp(2em, 5vw, 3.8em);
+  line-height: 1; margin-bottom: 8px;
+}
+.dash-title span { color: var(--accent); }
+.dash-sub { color: var(--tx2); font-size: .92em; }
+
+/* ── KPI CARDS ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+@media(max-width:700px){ .kpi-row{ grid-template-columns: 1fr 1fr } }
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent);
+  opacity: .5;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 2.6em; color: var(--accent); line-height: 1;
+  margin-bottom: 6px;
+}
+.kpi-lbl {
+  font-size: .76em; color: var(--tx2);
+  text-transform: uppercase; letter-spacing: .8px;
+}
+.kpi-trend {
+  font-family: var(--font-mono);
+  font-size: .72em; margin-top: 6px;
+}
+.kpi-trend.up   { color: var(--ok); }
+.kpi-trend.down { color: var(--err); }
+.kpi-trend.flat { color: var(--tx2); }
+
+/* ── CHARTS GRID ── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+@media(max-width:760px){ .charts-grid{ grid-template-columns: 1fr } }
+
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.chart-title {
+  font-family: var(--font-body);
+  font-size: .88em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--tx2); margin-bottom: 20px;
+}
+
+/* Score trend chart */
+.score-trend {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.st-bar-wrap {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 4px; flex: 1;
+}
+.st-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  opacity: .7;
+  transition: opacity .2s;
+  cursor: pointer;
+  min-height: 4px;
+}
+.st-bar:hover { opacity: 1; }
+.st-lbl {
+  font-family: var(--font-mono);
+  font-size: .66em; color: var(--tx3);
+}
+.st-val {
+  font-family: var(--font-mono);
+  font-size: .72em; color: var(--tx2);
+}
+
+/* Radar-style dimension breakdown */
+.dim-breakdown { display: flex; flex-direction: column; gap: 10px; }
+.db-row {
+  display: grid; grid-template-columns: 80px 1fr 36px; gap: 10px; align-items: center;
+}
+.db-lbl { font-size: .8em; color: var(--tx2); }
+.db-track { height: 6px; background: var(--card2); border-radius: 3px; overflow: hidden; }
+.db-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 1s ease;
+}
+.db-val { font-family: var(--font-mono); font-size: .8em; color: var(--tx2); text-align: right; }
+
+/* ── EMOTION DISTRIBUTION ── */
+.emotion-dist {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 36px;
+}
+.ed-row {
+  display: grid; grid-template-columns: 90px 1fr 40px; gap: 10px; align-items: center;
+}
+.ed-lbl { font-size: .8em; color: var(--tx2); }
+.ed-track { height: 8px; background: var(--card2); border-radius: 4px; overflow: hidden; }
+.ed-fill { height: 100%; border-radius: 4px; transition: width .8s ease; }
+.ed-val { font-family: var(--font-mono); font-size: .75em; color: var(--tx2); text-align: right; }
+
+/* ── SESSION HISTORY LIST ── */
+.history-list {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-bottom: 40px;
+}
+.hist-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 50px 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+  transition: .3s;
+}
+.hist-card:hover { border-color: var(--border2); transform: translateX(4px); }
+.hist-num {
+  font-family: var(--font-display);
+  font-size: 1.4em; color: var(--tx3); text-align: center;
+}
+.hist-info {}
+.hist-role { font-weight: 600; font-size: .95em; color: var(--tx); }
+.hist-meta { font-size: .78em; color: var(--tx2); margin-top: 3px; }
+.hist-score {
+  font-family: var(--font-display);
+  font-size: 2em; text-align: right;
+}
+.hist-date {
+  font-family: var(--font-mono);
+  font-size: .72em; color: var(--tx3); text-align: right;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--tx2);
+}
+.empty-icon { font-size: 3em; margin-bottom: 14px; }
+.empty-title { font-family: var(--font-display); font-size: 1.6em; margin-bottom: 8px; color: var(--tx); }
+.empty-sub { font-size: .9em; color: var(--tx2); }
+
+/* Section title (dashboard) */
+.dash-sec {
+  font-family: var(--font-display);
+  font-size: 1.4em; letter-spacing: 1px;
+  color: var(--tx); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.dash-sec::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* Best/worst question cards */
+.insight-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 36px;
+}
+@media(max-width:600px){ .insight-grid{ grid-template-columns: 1fr } }
+.insight-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.insight-tag {
+  font-family: var(--font-mono);
+  font-size: .7em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.insight-q { font-size: .88em; color: var(--tx); line-height: 1.5; margin-bottom: 8px; }
+.insight-score { font-family: var(--font-display); font-size: 1.8em; }

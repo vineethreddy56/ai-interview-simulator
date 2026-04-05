@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — NexusInterview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="bg-grid"></div>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-mark">N</span>
+    <span class="logo-text">NEXUS<span>INTERVIEW</span></span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="window.location.href='history.html'">📋 History</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">+ New Interview</button>
+  </div>
+</nav>
+
+<div class="dash-page">
+
+  <div class="dash-header">
+    <div class="dash-eyebrow">Performance Analytics</div>
+    <div class="dash-title">Your <span>Dashboard</span></div>
+    <div class="dash-sub" id="dashSub">Loading your session history…</div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiSessions">0</div>
+      <div class="kpi-lbl">Total Sessions</div>
+      <div class="kpi-trend flat" id="kpiSessionsTrend"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiAvgScore">–</div>
+      <div class="kpi-lbl">Avg Score</div>
+      <div class="kpi-trend" id="kpiScoreTrend"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiBestScore">–</div>
+      <div class="kpi-lbl">Best Score</div>
+      <div class="kpi-trend flat" id="kpiBestRole"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiAvgWPM">–</div>
+      <div class="kpi-lbl">Avg WPM</div>
+      <div class="kpi-trend flat">speaking pace</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Score Trend</div>
+      <div class="score-trend" id="scoreTrend">
+        <div style="color:var(--tx2);font-size:.85em;align-self:center;width:100%;text-align:center">
+          Complete at least 2 sessions to see your trend
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Avg Dimension Scores</div>
+      <div class="dim-breakdown" id="dimBreakdown">
+        <div style="color:var(--tx2);font-size:.85em">No data yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emotion Distribution -->
+  <div class="dash-sec">😮 Overall Emotion Distribution</div>
+  <div class="chart-card" style="margin-bottom:36px">
+    <div class="emotion-dist" id="emotionDist">
+      <div style="color:var(--tx2);font-size:.85em">No emotion data available</div>
+    </div>
+  </div>
+
+  <!-- Best & Worst -->
+  <div class="dash-sec">🏆 Best & Worst Answers</div>
+  <div class="insight-grid" id="insightGrid">
+    <div style="color:var(--tx2);font-size:.85em">Complete an interview to see insights</div>
+  </div>
+
+  <!-- Improvement Tip -->
+  <div class="dash-sec">💡 AI Improvement Tip</div>
+  <div class="card" style="margin-bottom:36px" id="aiTipCard">
+    <div style="color:var(--tx2)"><span class="spin"></span> Loading personalized tip…</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

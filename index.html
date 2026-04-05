@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusInterview — AI Interview Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/setup.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="bg-grid"></div>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-mark">N</span>
+    <span class="logo-text">NEXUS<span>INTERVIEW</span></span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="window.location.href='pages/history.html'">📋 History</button>
+    <button class="nav-btn" onclick="window.location.href='pages/dashboard.html'">📊 Dashboard</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">AI-POWERED · VOICE · VIDEO · EMOTION ANALYSIS</div>
+  <h1 class="hero-title">
+    <span class="line-1">CRACK YOUR</span>
+    <span class="line-2">NEXT <em>INTERVIEW</em></span>
+  </h1>
+  <p class="hero-sub">
+    Real-time AI interviewer. Webcam emotion tracking. Voice confidence analysis.<br>
+    Personalized feedback that actually makes you better.
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">7</span><span class="stat-l">AI Modules</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Questions</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-n">3s</span><span class="stat-l">To Start</span></div>
+  </div>
+</section>
+
+<!-- ── SETUP FORM ── -->
+<section class="setup-section">
+  <div class="setup-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="setup-left">
+
+      <!-- Resume Upload -->
+      <div class="card" id="resumeCard">
+        <div class="card-header">
+          <div class="card-icon">📄</div>
+          <div>
+            <div class="card-title">Resume Upload</div>
+            <div class="card-sub">AI extracts your skills automatically</div>
+          </div>
+        </div>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="resumeFile" accept=".pdf,.txt,.doc,.docx">
+          <div class="drop-inner">
+            <div class="drop-icon-big">⬆</div>
+            <div class="drop-main">Drop resume here or click to browse</div>
+            <div class="drop-types">PDF · DOC · TXT supported</div>
+          </div>
+        </div>
+        <div class="resume-success" id="resumeSuccess">
+          <span class="check">✓</span>
+          <span id="resumeFileName">resume.pdf</span>
+          <span class="parsed-badge">PARSED</span>
+        </div>
+        <div class="skill-cloud" id="skillCloud"></div>
+
+        <div class="field-group">
+          <label class="field-label">Or enter skills manually</label>
+          <textarea class="field-input" id="skillsInput" rows="2" placeholder="Python, React, AWS, Docker, Node.js…">Python, React, AWS</textarea>
+        </div>
+      </div>
+
+      <!-- About You -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">👤</div>
+          <div>
+            <div class="card-title">About You</div>
+            <div class="card-sub">Personalizes every question</div>
+          </div>
+        </div>
+        <div class="fields-grid">
+          <div class="field-group">
+            <label class="field-label">Your Name</label>
+            <input class="field-input" id="candidateName" type="text" placeholder="Vineeth Reddy" value="Vineeth Reddy">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Experience</label>
+            <select class="field-input" id="experience">
+              <option value="entry (0-2 years)">Entry  (0–2 yrs)</option>
+              <option value="mid (3-5 years)" selected>Mid  (3–5 yrs)</option>
+              <option value="senior (6-10 years)">Senior  (6–10 yrs)</option>
+              <option value="lead (10+ years)">Lead  (10+ yrs)</option>
+            </select>
+          </div>
+          <div class="field-group span-2">
+            <label class="field-label">Target Role</label>
+            <select class="field-input" id="targetRole">
+              <option>Software Engineer</option>
+              <option>Frontend Developer</option>
+              <option>Backend Developer</option>
+              <option>Full Stack Developer</option>
+              <option>Data Scientist</option>
+              <option>ML Engineer</option>
+              <option>DevOps Engineer</option>
+              <option>Product Manager</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="setup-right">
+
+      <!-- Interviewer Persona -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎙</div>
+          <div>
+            <div class="card-title">Interviewer Persona</div>
+            <div class="card-sub">Changes tone, depth & style</div>
+          </div>
+        </div>
+        <div class="persona-grid">
+          <div class="persona-tile selected" data-persona="alex" onclick="selectPersona('alex',this)">
+            <div class="persona-avatar">😊</div>
+            <div class="persona-name">Alex</div>
+            <div class="persona-desc">Friendly & supportive</div>
+          </div>
+          <div class="persona-tile" data-persona="morgan" onclick="selectPersona('morgan',this)">
+            <div class="persona-avatar">🎯</div>
+            <div class="persona-name">Morgan</div>
+            <div class="persona-desc">Direct & rigorous</div>
+          </div>
+          <div class="persona-tile" data-persona="jordan" onclick="selectPersona('jordan',this)">
+            <div class="persona-avatar">🏢</div>
+            <div class="persona-name">Jordan</div>
+            <div class="persona-desc">FAANG-style</div>
+          </div>
+        </div>
+        <div class="persona-note" id="personaNote">
+          Alex creates a warm, encouraging environment — perfect for building confidence.
+        </div>
+      </div>
+
+      <!-- Interview Config -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">⚙</div>
+          <div>
+            <div class="card-title">Interview Settings</div>
+            <div class="card-sub">Customize your session</div>
+          </div>
+        </div>
+        <div class="fields-grid">
+          <div class="field-group">
+            <label class="field-label">Style</label>
+            <select class="field-input" id="interviewType">
+              <option value="mixed">Mixed</option>
+              <option value="technical">Technical</option>
+              <option value="behavioral">Behavioral</option>
+              <option value="system_design">System Design</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Questions</label>
+            <select class="field-input" id="questionCount">
+              <option value="3">3  (~15 min)</option>
+              <option value="5" selected>5  (~25 min)</option>
+              <option value="7">7  (~40 min)</option>
+            </select>
+          </div>
+          <div class="field-group span-2">
+            <label class="field-label">Company Target</label>
+            <select class="field-input" id="companyStyle">
+              <option value="general">General / Any</option>
+              <option value="faang">FAANG / Big Tech</option>
+              <option value="startup">Startup</option>
+              <option value="consulting">Consulting</option>
+              <option value="finance">Finance / FinTech</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Toggles -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">✨</div>
+          <div>
+            <div class="card-title">AI Features</div>
+            <div class="card-sub">All powered by Claude</div>
+          </div>
+        </div>
+        <div class="toggles-list">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">🔊</span>
+              <div><div class="ti-name">Voice Questions (TTS)</div><div class="ti-sub">AI speaks questions aloud</div></div>
+            </div>
+            <div class="tog on" id="togTTS" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">🎤</span>
+              <div><div class="ti-name">Voice Answer Input</div><div class="ti-sub">Speak your answers</div></div>
+            </div>
+            <div class="tog on" id="togSTT" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">📹</span>
+              <div><div class="ti-name">Video Interview Mode</div><div class="ti-sub">Webcam on during session</div></div>
+            </div>
+            <div class="tog on" id="togVideo" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">😐</span>
+              <div><div class="ti-name">Emotion Detection</div><div class="ti-sub">Tracks facial expressions</div></div>
+            </div>
+            <div class="tog on" id="togEmotion" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">💡</span>
+              <div><div class="ti-name">AI Hints</div><div class="ti-sub">Get unstuck when needed</div></div>
+            </div>
+            <div class="tog on" id="togHints" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="ti-icon">🔄</span>
+              <div><div class="ti-name">Follow-up Questions</div><div class="ti-sub">AI probes deeper</div></div>
+            </div>
+            <div class="tog on" id="togFollowup" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- START BUTTON -->
+  <div class="start-row">
+    <button class="btn-start" id="startBtn" onclick="startInterview()">
+      <span class="btn-start-text">BEGIN INTERVIEW SESSION</span>
+      <span class="btn-start-arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- ── FEATURES STRIP ── -->
+<section class="features-strip">
+  <div class="feat"><div class="feat-icon">🧠</div><div class="feat-text">AI-generated questions<br>tailored to your resume</div></div>
+  <div class="feat"><div class="feat-icon">📹</div><div class="feat-text">Live webcam session<br>with recording</div></div>
+  <div class="feat"><div class="feat-icon">😮</div><div class="feat-text">Facial emotion tracking<br>per question</div></div>
+  <div class="feat"><div class="feat-icon">🎙</div><div class="feat-text">Voice confidence<br>& pace analysis</div></div>
+  <div class="feat"><div class="feat-icon">📊</div><div class="feat-text">Full performance report<br>with AI feedback</div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/resume.js"></script>
+<script src="js/setup.js"></script>
+</body>
+</html>

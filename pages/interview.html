@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview — NexusInterview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/interview.css">
+<!-- face-api.js for emotion detection -->
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+</head>
+<body class="interview-page">
+
+<div class="grain"></div>
+
+<div class="interview-layout">
+
+  <!-- ── TOP BAR ── -->
+  <div class="int-topbar">
+    <div class="tb-logo">N×</div>
+    <div class="tb-progress" id="tbProgress"></div>
+    <div class="tb-qnum" id="tbQnum">1/5</div>
+    <div class="tb-spacer"></div>
+    <div class="timer-pill" id="timerPill">3:00</div>
+    <div class="phase-badge idle" id="phaseBadge">Ready</div>
+    <button class="nav-btn" onclick="confirmEnd()" style="margin-left:8px;font-size:.78em">✕ End</button>
+  </div>
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="int-left">
+
+    <!-- Video feed -->
+    <div class="video-wrap" id="videoWrap">
+      <video id="candidateVideo" autoplay muted playsinline></video>
+      <canvas id="faceCanvas"></canvas>
+
+      <!-- Emotion HUD -->
+      <div class="emotion-hud" id="emotionHUD">
+        <div class="emotion-label">
+          <div class="emotion-dot" id="emotionDot"></div>
+          <span id="emotionText">detecting…</span>
+        </div>
+        <div class="eye-contact-bar">
+          <div class="eye-fill" id="eyeFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Video off state -->
+      <div class="video-off-state" id="videoOffState">
+        <div class="video-off-icon">📷</div>
+        <div>Camera disabled</div>
+        <div style="font-size:.75em;color:var(--tx3)">Toggle in controls below</div>
+      </div>
+    </div>
+
+    <!-- Video controls -->
+    <div class="video-controls">
+      <button class="vc-btn" id="btnToggleCam" onclick="toggleCamera()">📹 Camera On</button>
+      <button class="vc-btn" id="btnToggleMic" onclick="toggleMic()">🎤 Mic On</button>
+      <button class="vc-btn" id="btnToggleEmotion" onclick="toggleEmotionDetection()">😐 Emotion</button>
+    </div>
+
+    <!-- Interviewer info -->
+    <div class="interviewer-panel">
+      <div class="avatar-wrap">
+        <div class="avatar-rings" id="avatarRings">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="avatar-core" id="avatarEmoji">😊</div>
+        <div class="avatar-status"></div>
+      </div>
+      <div class="interviewer-name" id="avatarName">Alex Chen</div>
+      <div class="interviewer-role" id="avatarRole">Senior Engineer · 8 yrs</div>
+      <div class="waveform" id="waveform">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+
+      <!-- Live voice stats -->
+      <div class="voice-stats">
+        <div class="vs-item">
+          <div class="vs-val" id="vsPace">–</div>
+          <div class="vs-lbl">WPM</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-val" id="vsConf">–</div>
+          <div class="vs-lbl">Confidence</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-val" id="vsFillers">0</div>
+          <div class="vs-lbl">Fillers</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-val" id="vsLoud">–</div>
+          <div class="vs-lbl">Volume</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="int-right">
+
+    <!-- Question bubble -->
+    <div class="question-bubble" id="questionBubble">
+      <div class="q-meta" id="qMeta">
+        <span class="q-badge technical">Technical</span>
+        <span class="q-badge medium">Medium</span>
+      </div>
+      <div class="q-text" id="qText">
+        <span class="spin"></span> Generating your personalized interview questions…
+      </div>
+      <div class="q-actions">
+        <button class="q-btn" id="btnReplay" onclick="replayQuestion()" style="display:none">▶ Replay</button>
+        <button class="q-btn" id="btnHint" onclick="requestHint()" style="display:none">💡 Hint</button>
+        <button class="q-btn" id="btnSkip" onclick="skipQuestion()" style="display:none">⏭ Skip</button>
+      </div>
+    </div>
+
+    <!-- Hint panel -->
+    <div class="hint-panel" id="hintPanel">
+      <div class="hint-label">💡 Hint from <span id="hintFrom">Alex</span></div>
+      <div class="hint-text" id="hintText">Loading…</div>
+    </div>
+
+    <!-- Micro feedback -->
+    <div class="micro-feedback" id="microFeedback">
+      <div class="micro-label">Quick Take</div>
+      <div class="micro-text" id="microText"></div>
+    </div>
+
+    <!-- Answer area -->
+    <div class="answer-wrap">
+      <div class="answer-header">
+        <div class="answer-label">Your Answer</div>
+        <div class="confidence-meter">
+          Confidence:
+          <div class="conf-track">
+            <div class="conf-fill" id="confFill" style="width:0%"></div>
+          </div>
+          <span class="conf-val" id="confVal">–</span>
+        </div>
+      </div>
+
+      <!-- Voice visualizer -->
+      <div class="voice-viz" id="voiceViz">
+        <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+        <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+        <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+        <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+        <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+        <div class="vv-bar"></div>
+      </div>
+
+      <textarea id="answerInput"
+        placeholder="Type your answer here… or click Voice to speak."
+        oninput="onAnswerType()"
+        disabled></textarea>
+
+      <div class="answer-controls">
+        <button class="ctrl-btn" id="btnVoice" onclick="toggleVoice()" disabled>🎤 Voice</button>
+        <button class="ctrl-btn" id="btnPause" onclick="togglePause()" disabled>⏸ Pause</button>
+        <div class="word-count" id="wordCountEl">0 words</div>
+        <button class="ctrl-btn primary" id="btnSubmit" onclick="submitAnswer()" disabled>
+          Submit Answer →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- onnxruntime-web: runs the trained ML confidence model in browser -->
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+
+<!-- Scripts (order matters) -->
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/tts.js"></script>
+<script src="../js/stt.js"></script>
+<script src="../js/voice-analysis.js"></script>
+<script src="../js/video.js"></script>
+<script src="../js/emotion.js"></script>
+<script src="../js/ml/confidence_model.js"></script>
+<script src="../js/questions.js"></script>
+<script src="../js/interview.js"></script>
+</body>
+</html>
