@@ -2,7 +2,7 @@
 
 > A browser-based AI-powered mock interview platform that simulates a real job interview with voice, webcam video, real-time facial emotion detection, custom-trained ML confidence scoring, and AI-generated performance reports.
 
-**B.Tech Final Year Project — Computer Science & Engineering**
+**B.Tech Project — Artificial Intelligence AND Machine Learning**
 
 ---
 
@@ -248,7 +248,7 @@ All data stored in **browser localStorage** — no backend or database needed.
 
 ## Project Info
 
-**B.Tech Final Year Project**
-Department of Computer Science & Engineering
+**B.Tech Project**
+Artificial Intelligence and Machine Learning
 
 *Built using Groq API, face-api.js, onnxruntime-web, and Web Platform APIs*
